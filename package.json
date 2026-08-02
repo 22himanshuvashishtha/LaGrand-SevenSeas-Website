@@ -1,0 +1,45 @@
+{
+  "name": "lagrand-seven-seas-holidays",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "content-engine": "node free-content-engine.js --source=newsdata --quick --overwrite",
+    "content-engine:append": "node free-content-engine.js --source=newsdata --days=2 --per-category=20 --max-total=120 --max-rewrite=50 --append --no-archive",
+    "content-engine:bulk": "node free-content-engine.js --source=newsdata --days=2 --per-category=20 --max-total=120 --max-rewrite=150 --append --no-archive",
+    "content-engine:500": "node free-content-engine.js --source=newsdata --days=2 --per-category=20 --max-total=500 --max-rewrite=200 --append --no-archive",
+    "content-engine:gnews": "node free-content-engine.js --source=gnews --days=20 --per-category=20 --max-total=120 --max-rewrite=120 --append",
+    "content-engine:gnews:bulk": "node free-content-engine.js --source=gnews --days=20 --per-category=84 --max-total=500 --max-rewrite=150 --append",
+    "content-engine:gnews:15d": "node free-content-engine.js --source=gnews --days=15 --per-category=20 --max-total=120 --max-rewrite=120 --append",
+    "prune:images": "node scripts/prune-articles-without-images.mjs",
+    "prune:quality": "node scripts/prune-low-quality-articles.mjs",
+    "fix:articles": "node scripts/fix-articles.mjs",
+    "fix:articles:ai": "node scripts/fix-articles.mjs --ai --all"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@wix/data": "^1.0.500",
+    "@wix/forms": "^1.0.483",
+    "@wix/pricing-plans": "^1.0.355",
+    "@wix/sdk": "^1.21.14",
+    "axios": "^1.16.1",
+    "cobe": "^2.0.1",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "eslint": "^9.27.0",
+    "eslint-config-next": "^15.3.3",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3"
+  }
+}

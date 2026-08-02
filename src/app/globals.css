@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+:root {
+  --void: #0a0a0b;
+  --ink: #f5f5f5;
+  --muted: #a8a8ad;
+  --panel: #141416;
+  --line: rgba(255, 255, 255, 0.12);
+  --orange: #ff6a1a;
+  --orange-deep: #e8550c;
+  --background: var(--void);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-void: var(--void);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: fade-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  filter: blur(6px);
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .reveal-base,
+  .reveal-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+.hotel-glass-stage {
+  transform-style: preserve-3d;
+}
+
+.hotel-glass-card {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  -webkit-backdrop-filter: blur(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotel-glass-card {
+    transition: none !important;
+  }
+}
+
+/* Coverflow stage */
+.coverflow-stage {
+  perspective: 1600px;
+  perspective-origin: 50% 45%;
+}
+
+.coverflow-card {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+@keyframes bg-enter-right {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes bg-enter-left {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes bg-flash {
+  0% {
+    opacity: 0.35;
+    background: radial-gradient(circle at center, rgba(255, 106, 26, 0.35), transparent 55%);
+  }
+  100% {
+    opacity: 0;
+    background: radial-gradient(circle at center, rgba(255, 106, 26, 0), transparent 55%);
+  }
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bg-enter-right {
+  animation: bg-enter-right 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bg-enter-left {
+  animation: bg-enter-left 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bg-flash {
+  animation: bg-flash 0.7s ease-out both;
+}
+
+.caption-in {
+  animation: caption-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-bg-zoom {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-enter-right,
+  .bg-enter-left,
+  .bg-flash,
+  .caption-in {
+    animation: none;
+  }
+}
+
+/* Cloud intro overlay */
+.cloud-lock,
+.cloud-lock body {
+  overflow: hidden;
+}
+
+.cloud-sheet {
+  position: absolute;
+  filter: blur(22px);
+  opacity: 0.98;
+  will-change: transform, opacity;
+  transition:
+    transform 1.45s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 1.2s ease;
+}
+
+.cloud-sheet-a {
+  inset: -20% 20% -10% -35%;
+  background:
+    radial-gradient(ellipse 50% 45% at 40% 40%, #fff 0%, transparent 68%),
+    radial-gradient(ellipse 55% 50% at 20% 60%, #f1f5f9 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 55% 70%, #e2e8f0 0%, transparent 65%);
+}
+
+.cloud-sheet-b {
+  inset: -15% -35% -15% 25%;
+  background:
+    radial-gradient(ellipse 52% 48% at 65% 35%, #fff 0%, transparent 68%),
+    radial-gradient(ellipse 48% 42% at 80% 55%, #f8fafc 0%, transparent 70%),
+    radial-gradient(ellipse 40% 38% at 50% 75%, #e2e8f0 0%, transparent 65%);
+}
+
+.cloud-sheet-c {
+  inset: -30% -10% 45% -10%;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, #fff 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 30% 60%, #f1f5f9 0%, transparent 68%);
+}
+
+.cloud-sheet-d {
+  inset: 50% -15% -35% -15%;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 50%, #fff 0%, transparent 70%),
+    radial-gradient(ellipse 50% 45% at 70% 40%, #e2e8f0 0%, transparent 68%);
+}
+
+.cloud-sheet.part-left {
+  transform: translateX(-110%) scale(1.2);
+  opacity: 0;
+}
+
+.cloud-sheet.part-right {
+  transform: translateX(110%) scale(1.2);
+  opacity: 0;
+}
+
+.cloud-sheet.part-up {
+  transform: translateY(-110%) scale(1.15);
+  opacity: 0;
+}
+
+.cloud-sheet.part-down {
+  transform: translateY(110%) scale(1.15);
+  opacity: 0;
+}
+
+@keyframes membership-shine {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+.membership-float-shine {
+  animation: membership-shine 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .membership-float-shine {
+    animation: none;
+  }
+}
